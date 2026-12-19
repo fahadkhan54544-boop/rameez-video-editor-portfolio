@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ramiz — Video Editor for Reels, YouTube & Ads | Sample Portfolio</title>
+<meta name="description" content="Sample portfolio website for Ramiz, a video editor creating scroll-stopping Reels, YouTube videos and ad creatives for US brands and creators.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ivory:#fbf7ef;--cream:#fffdf8;--ink:#3d362c;--soft:#7a7061;--gold:#c2a15c;--gold2:#e4cf9e;--blush:#f3ddd2;--sage:#dce5d8;--lilac:#e6def2;--sky:#dbe9f2;--line:#e9dfcd;--shadow:0 30px 70px rgba(120,96,55,.16)}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;font-weight:300;color:var(--ink);background:radial-gradient(900px 500px at 85% -5%,#f6e7cf,transparent 60%),radial-gradient(800px 500px at -10% 30%,#f3ddd2,transparent 55%),radial-gradient(700px 500px at 110% 70%,#dce5d8,transparent 55%),var(--ivory);overflow-x:hidden;line-height:1.65}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;font-weight:300;line-height:1.08;letter-spacing:-.01em}
+h1{font-size:clamp(2.7rem,7vw,5.4rem)}h2{font-size:clamp(2rem,4.6vw,3.4rem);margin-bottom:14px}h3{font-size:1.55rem}
+em{color:var(--gold);font-style:italic}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+.wrap{width:min(1180px,92%);margin:auto}section{padding:96px 0;position:relative}
+.sample-bar{background:linear-gradient(90deg,#efe0bd,#f6e9d2,#efe0bd);color:#6d5a33;text-align:center;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;padding:10px 16px;font-weight:500}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:.72rem;color:var(--gold);font-weight:600;margin-bottom:16px}
+.lead{color:var(--soft);font-size:1.12rem;max-width:640px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#d8ba7d,#b8934a);color:#fff;padding:15px 30px;border-radius:999px;font-weight:500;box-shadow:0 16px 34px rgba(184,147,74,.35);transition:.35s;border:0;cursor:pointer;font-size:1rem}
+.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 24px 44px rgba(184,147,74,.42)}
+.btn.ghost{background:rgba(255,255,255,.7);color:var(--ink);border:1px solid var(--line);box-shadow:0 12px 30px rgba(120,96,55,.1);backdrop-filter:blur(10px)}
+nav{position:fixed;top:52px;left:50%;transform:translateX(-50%);z-index:60;width:min(1120px,94%);display:flex;justify-content:space-between;align-items:center;padding:12px 14px 12px 24px;background:rgba(255,253,248,.78);border:1px solid rgba(233,223,205,.9);border-radius:999px;backdrop-filter:blur(16px);box-shadow:0 18px 45px rgba(120,96,55,.14)}
+.logo{font-family:Fraunces,serif;font-size:1.5rem}.logo b{color:var(--gold);font-weight:500}.logo small{display:block;font-family:Inter,sans-serif;font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--soft)}
+.links{display:flex;gap:28px;font-size:.94rem}.links a:hover{color:var(--gold)}
+.nav-cta{background:var(--ink);color:#fff;padding:11px 22px;border-radius:999px;font-weight:500}
+.burger{display:none;background:none;border:0;font-size:1.5rem;cursor:pointer}
+.hero{padding:190px 0 90px;perspective:1400px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.75);border:1px solid var(--line);padding:8px 16px;border-radius:999px;font-size:.84rem;margin-bottom:24px;box-shadow:0 10px 26px rgba(120,96,55,.1)}
+.dot{width:9px;height:9px;border-radius:50%;background:#8fbc8f;box-shadow:0 0 0 5px rgba(143,188,143,.2);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(143,188,143,.05)}}
+.hero p{margin:24px 0 32px}.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.trust{margin-top:34px;color:var(--soft);font-size:.9rem;display:flex;gap:22px;flex-wrap:wrap}
+.stage{position:relative;transform-style:preserve-3d;transition:transform .25s ease-out}
+.player{position:relative;border-radius:30px;overflow:hidden;box-shadow:var(--shadow);border:8px solid rgba(255,255,255,.85);transform:rotateY(-9deg) rotateX(4deg);background:#fff}
+.player img{height:520px;width:100%;object-fit:cover}
+.player:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(61,54,44,.55))}
+.play{position:absolute;z-index:3;left:50%;top:44%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.28);backdrop-filter:blur(8px);color:#fff;font-size:1.7rem;cursor:pointer;animation:floaty 4s ease-in-out infinite}
+.caption{position:absolute;z-index:3;left:26px;bottom:24px;color:#fff}.caption small{letter-spacing:.22em;text-transform:uppercase;font-size:.68rem;opacity:.9}.caption div{font-family:Fraunces,serif;font-size:1.6rem}
+.chip{position:absolute;z-index:4;background:rgba(255,253,248,.92);border:1px solid var(--line);border-radius:18px;padding:14px 18px;box-shadow:0 22px 45px rgba(120,96,55,.18);backdrop-filter:blur(10px);animation:floaty 5s ease-in-out infinite}
+.chip b{font-family:Fraunces,serif;font-size:1.35rem;font-weight:500;color:var(--gold)}.chip span{display:block;font-size:.76rem;color:var(--soft)}
+.chip.c1{top:26px;left:-38px}.chip.c2{bottom:64px;right:-30px;animation-delay:1.2s}.chip.c3{top:-28px;right:36px;animation-delay:.6s;padding:10px 16px;border-radius:999px;font-size:.82rem;font-weight:500}
+@keyframes floaty{50%{transform:translateY(-13px)}}
+.orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.75;animation:floaty 7s ease-in-out infinite;pointer-events:none}
+.ring{position:absolute;width:170px;height:170px;border:1px solid rgba(194,161,92,.5);border-radius:50%;transform:rotateX(68deg);animation:spin3d 14s linear infinite;pointer-events:none}
+@keyframes spin3d{to{transform:rotateX(68deg) rotateZ(360deg)}}
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:rgba(255,253,248,.6);padding:18px 0;transform:rotate(-.6deg) scale(1.02)}
+.track{display:flex;gap:52px;white-space:nowrap;width:max-content;animation:scroll 26s linear infinite;font-family:Fraunces,serif;font-size:1.25rem;color:#9a8a6d}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:48px;perspective:1200px}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(255,250,240,.75));border:1px solid var(--line);border-radius:28px;padding:36px;box-shadow:0 20px 50px rgba(120,96,55,.1);transition:transform .2s ease-out,box-shadow .3s;transform-style:preserve-3d}
+.card:hover{box-shadow:var(--shadow)}
+.icon{width:66px;height:66px;border-radius:20px;display:grid;place-items:center;font-size:1.7rem;margin-bottom:22px;transform:translateZ(38px);box-shadow:0 16px 30px rgba(120,96,55,.16)}
+.i1{background:linear-gradient(135deg,var(--blush),#fff)}.i2{background:linear-gradient(135deg,var(--lilac),#fff)}.i3{background:linear-gradient(135deg,var(--sage),#fff)}
+.card p{color:var(--soft);margin:12px 0 18px}.card ul{list-style:none;color:var(--soft);font-size:.94rem}.card li{padding:5px 0}.card li:before{content:"✦ ";color:var(--gold)}
+.price{margin-top:22px;font-family:Fraunces,serif;font-size:1.3rem}.price small{font-family:Inter,sans-serif;font-size:.78rem;color:var(--soft)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:34px 0 30px}
+.filters button{padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.75);cursor:pointer;font-family:inherit;font-weight:500;color:var(--soft)}
+.filters button.on{background:var(--ink);color:#fff}
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;perspective:1200px}
+.work{border-radius:26px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 20px 46px rgba(120,96,55,.11);transition:.35s}
+.work:hover{transform:translateY(-8px) rotateX(2deg)}
+.thumb{position:relative;height:230px;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover;transition:.6s}.work:hover .thumb img{transform:scale(1.08)}
+.tag{position:absolute;top:14px;left:14px;background:rgba(255,253,248,.92);padding:6px 13px;border-radius:999px;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#8a6d35}
+.mini-play{position:absolute;right:16px;bottom:16px;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;color:var(--gold);box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.work-body{padding:24px}.work-body p{color:var(--soft);font-size:.94rem;margin-top:7px}.meta{display:flex;justify-content:space-between;margin-top:16px;font-size:.82rem;color:var(--gold);font-weight:500}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:46px}
+.step{padding:30px;border-radius:24px;background:rgba(255,255,255,.68);border:1px solid var(--line)}
+.num{font-family:Fraunces,serif;font-size:2.6rem;color:var(--gold2);line-height:1}.step p{color:var(--soft);font-size:.94rem;margin-top:9px}
+.plan.featured{background:linear-gradient(160deg,#fff8ea,#f6e7cf);border-color:var(--gold2);transform:translateY(-12px)}
+.big{font-family:Fraunces,serif;font-size:2.7rem;margin:14px 0}.big small{font-size:.95rem;color:var(--soft);font-family:Inter,sans-serif}
+.quote{font-family:Fraunces,serif;font-size:1.28rem;line-height:1.45}.who{margin-top:20px;color:var(--soft);font-size:.9rem}.stars{color:var(--gold);letter-spacing:3px;margin-bottom:16px}
+details{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:18px;padding:20px 24px;margin-top:14px}
+summary{cursor:pointer;font-weight:500}details p{color:var(--soft);margin-top:10px}
+.contact{display:grid;grid-template-columns:1fr 1.1fr;gap:54px;align-items:start}
+form{background:rgba(255,253,248,.9);border:1px solid var(--line);border-radius:30px;padding:38px;box-shadow:var(--shadow)}
+label{font-size:.86rem;font-weight:500;display:block;margin:16px 0 7px}
+input,select,textarea{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;font-family:inherit;font-weight:300;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}.demo-note{font-size:.82rem;color:var(--soft);margin-top:14px;text-align:center}
+footer{border-top:1px solid var(--line);padding:52px 0 110px;color:var(--soft);font-size:.92rem}
+.foot{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap}
+.float-stack{position:fixed;right:20px;bottom:22px;z-index:70;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.float-btn{display:flex;align-items:center;gap:10px;border:0;cursor:pointer;font-family:inherit;font-weight:600;box-shadow:0 20px 42px rgba(120,96,55,.28);transition:.3s}
+.float-btn:hover{transform:translateY(-3px) scale(1.03)}
+.float-book{background:linear-gradient(135deg,#d8ba7d,#b8934a);color:#fff;padding:15px 24px;border-radius:999px;animation:floaty 4.5s ease-in-out infinite}
+.float-chat{width:60px;height:60px;border-radius:50%;background:#fff;color:#5b8a5b;font-size:1.45rem;justify-content:center;border:1px solid var(--line)}
+.float-top{width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;justify-content:center;opacity:0;pointer-events:none}
+.float-top.show{opacity:1;pointer-events:auto}
+.reveal{opacity:0;transform:translateY(34px);transition:.85s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,90px);z-index:90;background:var(--ink);color:#fff;padding:15px 26px;border-radius:999px;box-shadow:var(--shadow);transition:.45s;max-width:92%;text-align:center;font-size:.94rem}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:900px){.hero-grid,.contact{grid-template-columns:1fr}.grid3,.works{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.links,.nav-cta{display:none}.burger{display:block}.links.open{display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;background:#fffdf8;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow)}.hero{padding-top:165px}.player img{height:400px}.chip.c1{left:8px}.chip.c2{right:8px}.plan.featured{transform:none}section{padding:70px 0}}
+</style>
+</head>
+<body>
+<div class="sample-bar">✦ Sample Portfolio Website — Preview Only ✦ Portfolio pieces &amp; details are placeholders</div>
+<nav>
+<a class="logo" href="#top">Ramiz<b>.</b><small>Video Editor</small></a>
+<div class="links" id="menu"><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+<a class="nav-cta" href="#contact">Book a Call</a>
+<button class="burger" id="burger" aria-label="Open menu">☰</button>
+</nav>
+<header class="hero" id="top">
+<div class="orb" style="width:90px;height:90px;background:radial-gradient(circle at 30% 30%,#fff,#e4cf9e);top:150px;left:4%"></div>
+<div class="orb" style="width:56px;height:56px;background:radial-gradient(circle at 30% 30%,#fff,#f3cdbd);bottom:60px;right:6%;animation-delay:1.4s"></div>
+<div class="wrap hero-grid">
+<div class="reveal in">
+<div class="badge"><span class="dot"></span> Available for US clients · EST–PST friendly hours</div>
+<h1>Videos that feel <em>luxurious</em> — and stop the scroll.</h1>
+<p class="lead">I’m <strong>Ramiz</strong>, a video editor crafting elegant Reels, YouTube videos and ad creatives for brands and creators across the United States. Clean cuts, refined motion, captions that convert.</p>
+<div class="cta-row"><a class="btn" href="#contact">Start a Project →</a><a class="btn ghost" href="#work">▶ View Sample Work</a></div>
+<div class="trust"><span>✦ 24–72 hr turnaround</span><span>✦ Captions &amp; hooks included</span><span>✦ Revisions until it feels right</span></div>
+</div>
+<div class="stage" id="stage">
+<div class="ring" style="top:-40px;left:-30px"></div>
+<div class="player">
+<img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?q=80&w=1200&auto=format&fit=crop" alt="Video editing timeline on a screen — sample image">
+<button class="play" onclick="toast('Sample preview — Ramiz’s showreel video will be added here.')" aria-label="Play sample showreel">▶</button>
+<div class="caption"><small>Showreel · Placeholder</small><div>Ramiz — Editor’s Reel 2026</div></div>
+</div>
+<div class="chip c3">✦ SAMPLE PREVIEW</div>
+<div class="chip c1"><b>Reels · Shorts · TikTok</b><span>Vertical edits that hold attention</span></div>
+<div class="chip c2"><b>Ads that convert</b><span>UGC &amp; product creatives for US brands</span></div>
+</div>
+</div>
+</header>
+<div class="marquee"><div class="track" id="track"></div></div>
+<section id="services"><div class="wrap">
+<p class="eyebrow reveal">Services</p><h2 class="reveal">Editing, elevated to an <em>art form</em></h2>
+<p class="lead reveal">Three signature services for US creators, coaches, realtors, e-commerce brands and agencies. Sample packages below — final quotes tailored to your footage.</p>
+<div class="grid3">
+<article class="card tilt reveal"><div class="icon i1">📱</div><h3>Reels &amp; Shorts</h3><p>Scroll-stopping vertical edits for Instagram, TikTok and YouTube Shorts — paced for retention, styled for your brand.</p><ul><li>Hook-first opening 3 seconds</li><li>Animated captions &amp; B-roll</li><li>Trending audio &amp; sound design</li><li>9:16, ready to post</li></ul><div class="price">from $35 <small>/ reel · sample pricing</small></div></article>
+<article class="card tilt reveal"><div class="icon i2">▶️</div><h3>YouTube Videos</h3><p>Long-form edits that keep viewers watching — storytelling, pacing and polish for channels that want to grow.</p><ul><li>Retention-focused structure</li><li>Chapters, zooms &amp; graphics</li><li>Color grade &amp; audio cleanup</li><li>Thumbnail-ready stills</li></ul><div class="price">from $120 <small>/ video · sample pricing</small></div></article>
+<article class="card tilt reveal"><div class="icon i3">✨</div><h3>Ads &amp; UGC Creatives</h3><p>Direct-response ad edits for Meta, TikTok and YouTube — multiple hooks and angles, built to test and scale.</p><ul><li>3 hook variations per concept</li><li>UGC &amp; product footage</li><li>Captions, CTA &amp; end cards</li><li>All placements &amp; ratios</li></ul><div class="price">from $75 <small>/ creative · sample pricing</small></div></article>
+</div></div></section>
+<section id="work" style="padding-top:20px"><div class="wrap">
+<p class="eyebrow reveal">Selected Work</p><h2 class="reveal">Portfolio <em>placeholders</em></h2>
+<p class="lead reveal">This is a sample layout. Each card below is a placeholder — Ramiz’s real projects, thumbnails and results will replace them before launch.</p>
+<div class="filters" id="filters"><button class="on" data-f="all">All Work</button><button data-f="reels">Reels</button><button data-f="youtube">YouTube</button><button data-f="ads">Ads</button></div>
+<div class="works" id="works"></div>
+</div></section>
+<section id="process" style="padding-top:20px"><div class="wrap">
+<p class="eyebrow reveal">How It Works</p><h2 class="reveal">From raw footage to <em>ready to post</em></h2>
+<div class="steps">
+<div class="step reveal"><div class="num">01</div><h3>Share</h3><p>Send your footage via Drive or Dropbox, plus any references you love.</p></div>
+<div class="step reveal"><div class="num">02</div><h3>Edit</h3><p>Ramiz crafts the first cut — hooks, pacing, captions, music and grade.</p></div>
+<div class="step reveal"><div class="num">03</div><h3>Refine</h3><p>You review with timestamped comments. Revisions are quick and painless.</p></div>
+<div class="step reveal"><div class="num">04</div><h3>Post</h3><p>Final exports in every ratio you need, delivered on US-friendly timelines.</p></div>
+</div></div></section>
+<section id="pricing" style="padding-top:20px"><div class="wrap">
+<p class="eyebrow reveal">Sample Packages</p><h2 class="reveal">Simple pricing, in <em>USD</em></h2>
+<p class="lead reveal">Placeholder packages to show the layout — Ramiz will confirm final pricing, payment method and availability on a quick call.</p>
+<div class="grid3">
+<article class="card plan tilt reveal"><h3>Starter</h3><div class="big">$149<small> / month</small></div><ul><li>4 Reels or Shorts</li><li>Captions &amp; hooks</li><li>72-hour turnaround</li><li>1 revision round</li></ul><p style="margin-top:24px"><a class="btn ghost" href="#contact">Ask About Starter</a></p></article>
+<article class="card plan featured tilt reveal"><p class="eyebrow">Most Popular · Sample</p><h3>Creator</h3><div class="big">$399<small> / month</small></div><ul><li>12 Reels or Shorts</li><li>2 YouTube edits</li><li>48-hour turnaround</li><li>Priority revisions</li></ul><p style="margin-top:24px"><a class="btn" href="#contact">Ask About Creator</a></p></article>
+<article class="card plan tilt reveal"><h3>Brand / Ads</h3><div class="big">$799<small> / month</small></div><ul><li>20 short-form edits</li><li>8 ad creatives, 3 hooks each</li><li>24–48 hour turnaround</li><li>Dedicated Slack channel</li></ul><p style="margin-top:24px"><a class="btn ghost" href="#contact">Ask About Brand</a></p></article>
+</div></div></section>
+<section style="padding-top:20px"><div class="wrap">
+<p class="eyebrow reveal">Kind Words</p><h2 class="reveal">Testimonials <em>(sample)</em></h2>
+<div class="grid3">
+<article class="card reveal"><div class="stars">★★★★★</div><p class="quote">“Placeholder quote — a real client testimonial will appear here.”</p><p class="who">— Sample Client, Creator · Austin, TX</p></article>
+<article class="card reveal"><div class="stars">★★★★★</div><p class="quote">“Placeholder quote about turnaround, communication and quality.”</p><p class="who">— Sample Client, E-commerce Brand · Miami, FL</p></article>
+<article class="card reveal"><div class="stars">★★★★★</div><p class="quote">“Placeholder quote about ad performance and creative testing.”</p><p class="who">— Sample Client, Agency · Los Angeles, CA</p></article>
+</div></div></section>
+<section id="faq" style="padding-top:20px"><div class="wrap" style="max-width:820px">
+<p class="eyebrow reveal">FAQ</p><h2 class="reveal">Questions, <em>answered</em></h2>
+<details class="reveal"><summary>How fast is turnaround?</summary><p>Most Reels and Shorts are delivered within 24–72 hours depending on package. YouTube videos typically take 3–5 days. Rush delivery can be arranged.</p></details>
+<details class="reveal"><summary>Do you work US hours?</summary><p>Yes — Ramiz overlaps with US time zones (EST–PST) for reviews, calls and quick revisions, so you are never waiting overnight for a reply.</p></details>
+<details class="reveal"><summary>What do you need from me to start?</summary><p>Your raw footage, your logo or brand colors if you have them, and 2–3 example videos whose style you like. That is enough for a first cut.</p></details>
+<details class="reveal"><summary>Is this a real portfolio?</summary><p>Not yet — this is a labelled sample preview. Portfolio pieces, testimonials and pricing are placeholders until Ramiz adds his real work and details.</p></details>
+</div></section>
+<section id="contact" style="padding-top:20px"><div class="wrap contact">
+<div class="reveal"><p class="eyebrow">Let’s Create</p><h2>Tell Ramiz about your <em>next video</em></h2>
+<p class="lead">Share a few details and the kind of videos you need. This contact form is a demo — it does not send email yet. Real email, WhatsApp and booking links will be connected before launch.</p>
+<p style="margin-top:26px;color:var(--soft)">✉️ hello@example.com <span style="font-size:.82rem">(placeholder)</span><br>🕐 Working hours overlapping EST–PST<br>🇺🇸 Serving creators &amp; brands across the USA</p></div>
+<form id="demoForm" class="reveal">
+<h3>Start a project <span style="font-size:.8rem;color:var(--gold);letter-spacing:.14em">· DEMO FORM</span></h3>
+<label for="name">Your name</label><input id="name" required placeholder="e.g. Sarah from Austin">
+<label for="email">Email</label><input id="email" type="email" required placeholder="you@company.com">
+<label for="service">I need help with</label><select id="service"><option>Reels / Shorts / TikTok</option><option>YouTube videos</option><option>Ads / UGC creatives</option><option>A mix of everything</option></select>
+<label for="budget">Monthly budget (USD)</label><select id="budget"><option>Under $200</option><option>$200 – $500</option><option>$500 – $1,000</option><option>$1,000+</option></select>
+<label for="msg">About your project</label><textarea id="msg" placeholder="How many videos per month? Any links to your channel or brand?"></textarea>
+<button class="btn" style="width:100%;justify-content:center;margin-top:22px" type="submit">Send Inquiry (Demo)</button>
+<p class="demo-note">Demo only — nothing is sent or stored. Connect a real inbox before launch.</p>
+</form>
+</div></section>
+<footer><div class="wrap foot">
+<div><span class="serif" style="font-size:1.4rem;color:var(--ink)">Ramiz<b style="color:var(--gold)">.</b></span><br>Video editor for Reels, YouTube &amp; ads.<br>Sample preview — editor.velorawebstores.com</div>
+<div><a href="#services">Services</a> · <a href="#work">Work</a> · <a href="#pricing">Pricing</a> · <a href="#contact">Contact</a><br><span style="font-size:.85rem">© 2026 Ramiz · Sample website, placeholders throughout.</span></div>
+</div></footer>
+<div class="float-stack">
+<button class="float-btn float-top" id="topBtn" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<button class="float-btn float-chat" aria-label="Chat demo" onclick="toast('Demo chat button — Ramiz’s real WhatsApp link will be added here.')">💬</button>
+<a class="float-btn float-book" href="#contact">📅 Book a Call</a>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const items=['Reels','YouTube','Ad Creatives','UGC','Captions','Hooks','Color Grade','Sound Design','Shorts','TikTok'];
+document.getElementById('track').innerHTML=(items.concat(items)).map(t=>'<span>'+t+' ✦</span>').join('');
+const works=[
+{cat:'reels',label:'Reels · Placeholder',title:'Real Estate Reel — Sample',desc:'Placeholder for a property tour reel with animated captions and map callouts.',meta:'0:32 · 9:16',img:'https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1000&auto=format&fit=crop'},
+{cat:'youtube',label:'YouTube · Placeholder',title:'Creator Vlog Edit — Sample',desc:'Placeholder for a long-form YouTube edit with retention pacing and chapters.',meta:'12:48 · 16:9',img:'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=1000&auto=format&fit=crop'},
+{cat:'ads',label:'Ads · Placeholder',title:'Product Ad Creative — Sample',desc:'Placeholder for a UGC-style product ad with three tested hook variations.',meta:'0:45 · 4:5',img:'https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1000&auto=format&fit=crop'},
+{cat:'reels',label:'Reels · Placeholder',title:'Fitness Coach Reel — Sample',desc:'Placeholder for a workout reel with bold captions, zooms and sound design.',meta:'0:28 · 9:16',img:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1000&auto=format&fit=crop'},
+{cat:'youtube',label:'YouTube · Placeholder',title:'Podcast Highlights — Sample',desc:'Placeholder for podcast clips and a full episode edit with multicam switching.',meta:'48:10 · 16:9',img:'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?q=80&w=1000&auto=format&fit=crop'},
+{cat:'ads',label:'Ads · Placeholder',title:'Restaurant Promo — Sample',desc:'Placeholder for a local restaurant promo ad for Meta and TikTok placements.',meta:'0:30 · 1:1',img:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1000&auto=format&fit=crop'}];
+const worksEl=document.getElementById('works');
+function render(f){worksEl.innerHTML=works.filter(w=>f==='all'||w.cat===f).map(w=>'<article class="work"><div class="thumb"><img loading="lazy" src="'+w.img+'" alt="'+w.title+'"><span class="tag">'+w.label+'</span><span class="mini-play">▶</span></div><div class="work-body"><h3>'+w.title+'</h3><p>'+w.desc+'</p><div class="meta"><span>'+w.meta+'</span><span>Sample</span></div></div></article>').join('');}
+render('all');
+document.getElementById('filters').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('on'));e.target.classList.add('on');render(e.target.dataset.f);});
+const stage=document.getElementById('stage');
+if(matchMedia('(pointer:fine)').matches){
+document.querySelector('.hero').addEventListener('mousemove',e=>{const x=(e.clientX/innerWidth-.5)*14,y=(e.clientY/innerHeight-.5)*-10;stage.style.transform='rotateY('+x+'deg) rotateX('+y+'deg)';});
+document.querySelectorAll('.tilt').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-4px)';});c.addEventListener('mouseleave',()=>c.style.transform='');});}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.getElementById('burger').onclick=()=>document.getElementById('menu').classList.toggle('open');
+addEventListener('scroll',()=>document.getElementById('topBtn').classList.toggle('show',scrollY>600));
+let toastTimer;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),4200);}
+document.getElementById('demoForm').addEventListener('submit',e=>{e.preventDefault();toast('Thanks! This is a demo form — no message was sent. Connect a real inbox to go live.');e.target.reset();});
+</script>
+</body>
+</html>
